@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>90 Days Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-shell">
+  <main class="container">
+    <header class="page-header">
+      <div class="page-top">
+        <div>
+          <p class="eyebrow">90 Days</p>
+          <h1 class="page-title">Focus Tracker</h1>
+        </div>
+        <a class="link-pill" href="restisHistory.html">History</a>
+      </div>
+
+      <div class="status-grid">
+        <article class="stat-card">
+          <p class="stat-label">Current Day</p>
+          <p class="stat-value" id="dayText"></p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Streak</p>
+          <p class="stat-value" id="streak-box">0</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Completed</p>
+          <p class="stat-value" id="fully-completed-box">0</p>
+        </article>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="daySelector">Jump to day</label>
+        <select id="daySelector"></select>
+      </div>
+    </header>
+
+    <section class="challenge-panel glass-card">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Daily challenge</p>
+          <h2 class="panel-title" id="title"></h2>
+          <p class="challenge-copy" id="description"></p>
+        </div>
+        <span class="badge" id="category">Category</span>
+      </div>
+
+      <div class="challenge-body">
+        <p class="section-title">Baseline tasks</p>
+
+        <div class="task-row">
+          <div class="task-copy">
+            <p class="task-name" id="baseline_task1">Wakeup 5AM</p>
+          </div>
+          <button class="btn secondary" id="wakeup_btn" onclick="cycleStatus('wakeup')">Pending</button>
+        </div>
+
+        <div class="task-row">
+          <div class="task-copy">
+            <p class="task-name" id="baseline_task2">Meditation 20mins</p>
+          </div>
+          <button class="btn secondary" id="meditation_btn" onclick="cycleStatus('meditation')">Pending</button>
+        </div>
+
+        <div class="task-row">
+          <div class="task-copy">
+            <p class="task-name" id="baseline_task3">Reading 30mins</p>
+          </div>
+          <button class="btn secondary" id="reading_btn" onclick="cycleStatus('reading')">Pending</button>
+        </div>
+
+        <div id="bonus-reading" class="task-note"></div>
+      </div>
+    </section>
+
+    <section class="identity-panel glass-card">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Identity XP</p>
+          <h2 class="panel-title" id="todays_xp">Today's XP: 0</h2>
+          <p class="subtle-copy" id="rank">Wanderer</p>
+        </div>
+      </div>
+
+      <div class="xp-grid">
+        <div class="xp-row">
+          <div class="xp-meta">
+            <p class="xp-label">Smart XP</p>
+            <p class="xp-value" id="smart-xp-value">0</p>
+          </div>
+          <div class="xp-controls">
+            <button class="btn secondary" id="Smart-xp-minus" onclick="minusIdid('smartXP')">−</button>
+            <button class="btn primary" id="Smart-xp-plus" onclick="plusIdid('smartXP')">+</button>
+          </div>
+        </div>
+
+        <div class="xp-row">
+          <div class="xp-meta">
+            <p class="xp-label">Strong XP</p>
+            <p class="xp-value" id="strong-xp-value">0</p>
+          </div>
+          <div class="xp-controls">
+            <button class="btn secondary" id="Strong-xp-minus" onclick="minusIdid('strongXP')">−</button>
+            <button class="btn primary" id="Strong-xp-plus" onclick="plusIdid('strongXP')">+</button>
+          </div>
+        </div>
+
+        <div class="xp-row">
+          <div class="xp-meta">
+            <p class="xp-label">Wealthy XP</p>
+            <p class="xp-value" id="wealthy-xp-value">0</p>
+          </div>
+          <div class="xp-controls">
+            <button class="btn secondary" id="Wealthy-xp-minus" onclick="minusIdid('wealthyXP')">−</button>
+            <button class="btn primary" id="Wealthy-xp-plus" onclick="plusIdid('wealthyXP')">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="what-smart">Becoming Smart</label>
+        <textarea id="what-smart"></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="what-strong">Becoming Strong</label>
+        <textarea id="what-strong"></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="what-wealthy">Becoming Wealthy</label>
+        <textarea id="what-wealthy"></textarea>
+      </div>
+    </section>
+
+    <section class="reflection-panel glass-card">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Reflections</p>
+          <h2 class="panel-title">Daily journal</h2>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="learned">What did I learn today?</label>
+        <textarea id="learned"></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="win">Biggest win</label>
+        <textarea id="win"></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="failure">Biggest failure</label>
+        <textarea id="failure"></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="fear">Fear faced today</label>
+        <textarea id="fear"></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="excuses">Excuses Used</label>
+        <textarea id="excuses"></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="d-notes">Notes Today</label>
+        <textarea id="d-notes"></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="e-notes">Notes Everyday</label>
+        <textarea id="e-notes"></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="gratatuie">Gratitude (40)</label>
+        <textarea id="gratatuie"></textarea>
+      </div>
+    </section>
+
+    <section class="completion-panel glass-card">
+      <div class="completion-row">
+        <div>
+          <p class="eyebrow">Did today matter?</p>
+          <button class="btn primary" id="mattered_btn" onclick="cycleMattered()">Pending</button>
+        </div>
+        <label class="checkbox" for="day_complete">
+          <input type="checkbox" id="day_complete" onchange="toggleCompleted()" />
+          <span>Day completed</span>
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <script src="challenges.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

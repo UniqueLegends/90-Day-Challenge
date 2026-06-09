@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>History & Analytics</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-shell">
+  <main class="container">
+    <header class="page-header">
+      <div class="page-top">
+        <div>
+          <p class="eyebrow">History</p>
+          <h1 class="page-title">Progress analytics</h1>
+        </div>
+        <a class="link-pill" href="index.html">Back</a>
+      </div>
+      <p class="page-subtitle">A clean progress dashboard for streaks, XP, habits, and journal insights.</p>
+    </header>
+
+    <section class="glass-card export-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Export & Backup</p>
+          <h2 class="panel-title">Export & Backup</h2>
+          <p class="subtle-copy">Download your full 90-day journey or export analytics for deeper analysis.</p>
+        </div>
+      </div>
+      <div class="export-actions">
+        <button class="btn primary" id="export-journey-btn" type="button">Export Full Journey</button>
+        <button class="btn secondary" id="export-analytics-btn" type="button">Export Analytics Report</button>
+      </div>
+    </section>
+
+    <section class="status-grid">
+      <article class="stat-card">
+        <p class="stat-label">Current Streak</p>
+        <p class="stat-value" id="streak-box">0</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Fully Completed</p>
+        <p class="stat-value" id="completed-box">0</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Best Day</p>
+        <p class="stat-value" id="best-day">N/A</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Toughest Day</p>
+        <p class="stat-value" id="not-so-best-day">N/A</p>
+      </article>
+    </section>
+
+    <section class="xp-panel glass-card">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">XP dashboard</p>
+          <h2 class="panel-title">Identity growth</h2>
+        </div>
+      </div>
+
+      <div class="xp-grid">
+        <article class="xp-card">
+          <p class="xp-card-title">Smart XP</p>
+          <div class="progress-track"><div class="progress-fill" id="smart-total-bar" style="width:0%"></div></div>
+          <p class="progress-copy" id="total-SmartXP">0 / 630</p>
+        </article>
+        <article class="xp-card">
+          <p class="xp-card-title">Strong XP</p>
+          <div class="progress-track"><div class="progress-fill" id="strong-total-bar" style="width:0%"></div></div>
+          <p class="progress-copy" id="total-StrongXP">0 / 630</p>
+        </article>
+        <article class="xp-card">
+          <p class="xp-card-title">Wealthy XP</p>
+          <div class="progress-track"><div class="progress-fill" id="wealthy-total-bar" style="width:0%"></div></div>
+          <p class="progress-copy" id="total-WealthyXP">0 / 630</p>
+        </article>
+        <article class="xp-card">
+          <p class="xp-card-title">Identity XP</p>
+          <div class="progress-track"><div class="progress-fill" id="identity-total-bar" style="width:0%"></div></div>
+          <p class="progress-copy" id="total-IdentityXP">0 / 1890</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="habit-panel glass-card">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Habit stats</p>
+          <h2 class="panel-title">Momentum</h2>
+        </div>
+      </div>
+
+      <div class="habit-grid">
+        <article class="habit-card">
+          <p class="habit-title">Wakeup</p>
+          <p class="habit-value" id="wakeup-box">0 / 90</p>
+        </article>
+        <article class="habit-card">
+          <p class="habit-title">Meditation</p>
+          <p class="habit-value" id="meditation-box">0 / 90</p>
+        </article>
+        <article class="habit-card">
+          <p class="habit-title">Reading</p>
+          <p class="habit-value" id="reading-box">0 / 90</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="accordion-group">
+      <details>
+        <summary>
+          <span class="summary-label">
+            <span class="title">XP analysis</span>
+          </span>
+          <span class="summary-icon"></span>
+        </summary>
+        <div id="xp-analysis"></div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="summary-label">
+            <span class="title">Total Excuses</span>
+          </span>
+          <span class="summary-icon"></span>
+        </summary>
+        <div id="excuses-history"></div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="summary-label">
+            <span class="title">Daily notes total</span>
+          </span>
+          <span class="summary-icon"></span>
+        </summary>
+        <div id="notes-history"></div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="summary-label">
+            <span class="title">What did I learn</span>
+          </span>
+          <span class="summary-icon"></span>
+        </summary>
+        <div id="learned-history"></div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="summary-label">
+            <span class="title">Wins</span>
+          </span>
+          <span class="summary-icon"></span>
+        </summary>
+        <div id="win-history"></div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="summary-label">
+            <span class="title">Failures</span>
+          </span>
+          <span class="summary-icon"></span>
+        </summary>
+        <div id="failure-history"></div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="summary-label">
+            <span class="title">Fear</span>
+          </span>
+          <span class="summary-icon"></span>
+        </summary>
+        <div id="fear-history"></div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="summary-label">
+            <span class="title">Daily notes</span>
+          </span>
+          <span class="summary-icon"></span>
+        </summary>
+        <div id="dnotes-history"></div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="summary-label">
+            <span class="title">Smart identity</span>
+          </span>
+          <span class="summary-icon"></span>
+        </summary>
+        <div id="smart-history"></div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="summary-label">
+            <span class="title">Strong identity</span>
+          </span>
+          <span class="summary-icon"></span>
+        </summary>
+        <div id="strong-history"></div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="summary-label">
+            <span class="title">Wealthy identity</span>
+          </span>
+          <span class="summary-icon"></span>
+        </summary>
+        <div id="wealthy-history"></div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="summary-label">
+            <span class="title">All identity</span>
+          </span>
+          <span class="summary-icon"></span>
+        </summary>
+        <div id="identity-history"></div>
+      </details>
+    </section>
+  </main>
+
+  <script src="history.js"></script>
+</body>
+</html>
